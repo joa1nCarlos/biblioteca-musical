@@ -15,6 +15,8 @@ import {
   obterCaminhoArquivo
 } from "../services/bibliotecaService";
 
+import { Link } from "react-router-dom";
+
 import "./Home.css";
 
 export default function Home() {
@@ -168,12 +170,12 @@ export default function Home() {
                   {musica.acordes?.length || 0} acordes associados
                 </p>
               </div>
-                <a
-                href={`/musica/${musica.id}`}
-                className="pdf-link"
+                <Link
+                  to={`/musica/${musica.id}`}
+                  className="sua-classe-css"
                 >
-                Ver detalhes <ArrowRight size={16} />
-                </a>
+                  Ver detalhes
+                </Link>
               <a
                 href={obterCaminhoArquivo(musica.partitura)}
                 target="_blank"
