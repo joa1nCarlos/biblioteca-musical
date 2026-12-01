@@ -1,0 +1,28 @@
+
+{
+  "musicas": [
+    {
+      "id": 1,
+      "nome": "Game of Thrones Theme",
+      "partitura": "partituras/Game_of_Thrones_Theme_for_Orchestra v2-Acoustic_Guitar.pdf",
+      "audio": null,
+      "acordes": [1,8]
+    }
+  ],
+  "acordes": [
+    { "id": 1, "nome": "Dó maior (C)", "imagem": "acordes/C.png", "categorias": ["maior"] },
+    { "id": 2, "nome": "Ré maior (D)", "imagem": "acordes/D.png", "categorias": ["maior"] },
+    { "id": 3, "nome": "Mi maior (E)", "imagem": "acordes/E.png", "categorias": ["maior"] },
+    { "id": 4, "nome": "Fá maior (F)", "imagem": "acordes/F.png", "categorias": ["maior"] },
+    { "id": 5, "nome": "Sol maior (G)", "imagem": "acordes/G.png", "categorias": ["maior"] },
+    { "id": 6, "nome": "Lá maior (A)", "imagem": "acordes/A.png", "categorias": ["maior"] },
+    { "id": 7, "nome": "Si maior (B)", "imagem": "acordes/B.png", "categorias": ["maior"] },
+    { "id": 8, "nome": "Dó menor (Cm)", "imagem": "acordes/Cm.png", "categorias": ["menor"] },
+    { "id": 9, "nome": "Ré menor (Dm)", "imagem": "acordes/Dm.png", "categorias": ["menor"] },
+    { "id": 10, "nome": "Mi menor (Em)", "imagem": "acordes/Em.png", "categorias": ["menor"] },
+    { "id": 11, "nome": "Fá menor (Fm)", "imagem": "acordes/Fm.png", "categorias": ["menor"] },
+    { "id": 12, "nome": "Sol menor (Gm)", "imagem": "acordes/Gm.png", "categorias": ["menor"] },
+    { "id": 13, "nome": "Lá menor (Am)", "imagem": "acordes/Am.png", "categorias": ["menor"] },
+    { "id": 14, "nome": "Si menor (Bm)", "imagem": "acordes/Bm.png", "categorias": ["menor"] }
+  ]
+}

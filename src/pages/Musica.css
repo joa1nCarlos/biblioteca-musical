@@ -1,0 +1,231 @@
+
+.musica-page {
+  min-height: 100vh;
+  background: #f8f7f4;
+  color: #252525;
+}
+
+.musica-header {
+  height: 76px;
+  padding: 0 8%;
+  background: white;
+  border-bottom: 1px solid #eeeae4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.musica-brand,
+.musica-header .back-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.musica-brand {
+  color: #252525;
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.musica-brand svg {
+  color: #a66b43;
+}
+
+.musica-header .back-link {
+  color: #777;
+  font-size: 14px;
+}
+
+.musica-content {
+  width: 90%;
+  max-width: 1600px;
+  margin: 40px auto;
+}
+
+.musica-content > h1 {
+  font-size: 34px;
+  margin: 10px 0 30px;
+}
+
+/* ORGANIZAÇÃO DOS DOIS BLOCOS */
+
+.musica-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.5fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.painel-acordes,
+.painel-partitura {
+  min-width: 0;
+  background: white;
+  border: 1px solid #eeeae4;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.painel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.painel-heading h2 {
+  font-size: 23px;
+  margin: 7px 0 0;
+}
+
+.painel-counter {
+  background: #f5eee7;
+  color: #a66b43;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ACORDES: ATÉ 3 COLUNAS */
+
+.musica-acordes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.musica-acorde-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eeeae4;
+  border-radius: 9px;
+}
+
+.musica-acorde-image {
+  height: 145px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.musica-acorde-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.musica-acorde-card h3 {
+  padding: 12px 5px;
+  margin: 0;
+  border-top: 1px solid #eeeae4;
+  font-size: 13px;
+  text-align: center;
+}
+
+.sem-acordes {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+  text-align: center;
+  gap: 10px;
+}
+
+/* VISUALIZADOR DO PDF */
+
+.painel-partitura {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-viewer {
+  width: 100%;
+  height: 750px;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #eee;
+}
+
+.pdf-viewer iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.pdf-external-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #f5eee7;
+  color: #a66b43;
+  text-decoration: none;
+}
+
+.pdf-empty {
+  flex: 1;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  text-align: center;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+  .musica-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pdf-viewer {
+    height: 650px;
+  }
+}
+
+@media (max-width: 600px) {
+  .musica-content {
+    width: 92%;
+  }
+
+  .musica-header {
+    padding: 0 5%;
+  }
+
+  .musica-brand {
+    font-size: 15px;
+  }
+
+  .musica-content > h1 {
+    font-size: 27px;
+  }
+
+  .painel-acordes,
+  .painel-partitura {
+    padding: 15px;
+  }
+
+  .musica-acordes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .musica-acorde-image {
+    height: 125px;
+  }
+
+  .pdf-viewer {
+    height: 550px;
+  }
+}

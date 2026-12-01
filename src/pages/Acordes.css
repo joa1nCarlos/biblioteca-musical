@@ -1,0 +1,205 @@
+
+.acordes-page {
+  min-height: 100vh;
+  background: #f8f7f4;
+  color: #252525;
+}
+
+.acordes-header {
+  height: 76px;
+  padding: 0 8%;
+  background: white;
+  border-bottom: 1px solid #eeeae4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.acordes-brand,
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.acordes-brand {
+  font-size: 19px;
+  font-weight: 700;
+  color: #252525;
+}
+
+.acordes-brand svg {
+  color: #a66b43;
+}
+
+.back-link {
+  color: #777;
+  font-size: 14px;
+}
+
+.acordes-content {
+  width: 84%;
+  margin: 60px auto;
+}
+
+.acordes-content h1 {
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.acordes-description {
+  color: #777;
+  line-height: 1.6;
+}
+
+.acordes-search {
+  margin: 30px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 17px;
+  max-width: 480px;
+  background: white;
+  border: 1px solid #eeeae4;
+  border-radius: 9px;
+  color: #888;
+}
+
+.acordes-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.acordes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.acorde-card {
+  overflow: hidden;
+  border: 1px solid #eeeae4;
+  border-radius: 12px;
+  background: white;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.acorde-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #0000000c;
+}
+
+.acorde-image-container {
+  height: 230px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.acorde-image-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.acorde-card-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-top: 1px solid #eeeae4;
+}
+
+.acorde-card-info h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.acorde-card-info span {
+  color: #a66b43;
+  font-size: 12px;
+}
+
+.acordes-total {
+  margin-top: 30px;
+  color: #888;
+  font-size: 13px;
+}
+
+.empty-message {
+  color: #888;
+  padding: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .acordes-header {
+    padding: 0 5%;
+  }
+
+  .acordes-brand {
+    font-size: 15px;
+  }
+
+  .acordes-content {
+    width: 90%;
+  }
+
+  .acordes-content h1 {
+    font-size: 30px;
+  }
+}
+
+.acordes-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.filtro-btn {
+  border: 1px solid #e8e2da;
+  background: white;
+  color: #666;
+  padding: 10px 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.filtro-btn:hover {
+  border-color: #a66b43;
+  color: #a66b43;
+}
+
+.filtro-btn.ativo {
+  background: #a66b43;
+  color: white;
+  border-color: #a66b43;
+}
+
+.acordes-resultados {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 15px;
+  color: #888;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .acordes-filtros {
+    gap: 8px;
+  }
+
+  .filtro-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}

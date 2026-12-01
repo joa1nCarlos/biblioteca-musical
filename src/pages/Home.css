@@ -1,0 +1,309 @@
+
+.home {
+  min-height: 100vh;
+  background: #f8f7f4;
+  color: #252525;
+}
+
+.topbar {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #eeeae4;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand svg {
+  color: #a66b43;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 30px;
+}
+
+.topbar nav a {
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.topbar nav a:hover {
+  color: #a66b43;
+}
+
+.hero {
+  margin: 36px auto 0;
+  width: 84%;
+  min-height: 330px;
+  padding: 55px 7%;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: #292c2b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: #b27c54;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.05;
+  margin: 16px 0;
+}
+
+.hero p {
+  color: #d0d0d0;
+  max-width: 390px;
+  line-height: 1.7;
+}
+
+.hero-button {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 19px;
+  border-radius: 8px;
+  background: #b27c54;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero-icon {
+  color: #b27c54;
+  opacity: 0.8;
+  padding-right: 35px;
+}
+
+.content-section {
+  width: 84%;
+  margin: 65px auto;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  margin: 8px 0 0;
+  font-size: 28px;
+}
+
+.counter {
+  color: #777;
+  font-size: 13px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 25px;
+  min-height: 175px;
+  box-sizing: border-box;
+  border: 1px solid #eeeae4;
+  border-radius: 12px;
+  background: white;
+  color: #292c2b;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #0000000c;
+}
+
+.category-card > svg:first-child {
+  color: #a66b43;
+}
+
+.category-card h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.category-card p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.card-arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  color: #a66b43;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 17px;
+  max-width: 480px;
+  background: white;
+  border: 1px solid #eeeae4;
+  border-radius: 9px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  background: transparent;
+}
+
+.music-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.music-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 18px;
+  border: 1px solid #eeeae4;
+  border-radius: 10px;
+  background: white;
+}
+
+.music-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #f5eee7;
+  color: #a66b43;
+  flex-shrink: 0;
+}
+
+.music-info {
+  flex: 1;
+}
+
+.music-info h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.music-info p {
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a66b43;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.empty-message,
+.error-message {
+  padding: 20px;
+  color: #777;
+}
+
+.error-message {
+  color: #b42318;
+}
+
+footer {
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  color: #888;
+  border-top: 1px solid #eeeae4;
+}
+
+@media (max-width: 800px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 550px) {
+  .topbar {
+    padding: 0 5%;
+  }
+
+  .topbar nav {
+    gap: 12px;
+  }
+
+  .topbar nav a {
+    font-size: 12px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .hero,
+  .content-section {
+    width: 90%;
+  }
+
+  .hero {
+    padding: 35px 25px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .music-card {
+    flex-wrap: wrap;
+  }
+
+  .pdf-link {
+    margin-left: 69px;
+  }
+}
