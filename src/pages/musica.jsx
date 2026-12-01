@@ -8,8 +8,6 @@ import {
   ExternalLink,
   ZoomIn,
   ZoomOut,
-  ChevronLeft,
-  ChevronRight,
   RotateCcw
 } from "lucide-react";
 
@@ -22,8 +20,7 @@ import {
 
 import "./Musica.css";
 
-// Configuração do worker do PDF.js.
-// Deve ficar no mesmo arquivo que utiliza Document e Page.
+// Worker do PDF.js
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
   import.meta.url
@@ -36,18 +33,15 @@ export default function Musica() {
   const [acordes, setAcordes] = useState([]);
   const [erro, setErro] = useState("");
 
-  // Estados do visualizador PDF
+  // Estados do visualizador
   const [numPaginas, setNumPaginas] = useState(0);
-  const [paginaAtual, setPaginaAtual] = useState(1);
   const [zoom, setZoom] = useState(1);
-  const [larguraVisualizador, setLarguraVisualizador] = useState(0);
+  const [larguraDisponivel, setLarguraDisponivel] = useState(720);
   const [erroPdf, setErroPdf] = useState("");
 
-  const visualizadorRef = useRef(null);
-  const conteudoPdfRef = useRef(null);
-  const paginasRef = useRef([]);
+  const pdfScrollRef = useRef(null);
 
-  // Carrega a música e seus acordes.
+  // Carrega a música e seus acordes
   useEffect(() => {
     carregarBiblioteca()
       .then((dados) => {
@@ -71,87 +65,53 @@ export default function Musica() {
       .catch((error) => setErro(error.message));
   }, [id]);
 
-  // Mede a largura disponível para adaptar o PDF ao celular.
+  // Mede a área interna disponível para desenhar o PDF.
   useEffect(() => {
-    const elemento = visualizadorRef.current;
+    const elemento = pdfScrollRef.current;
 
-    if (!elemento) return;
+    if (!elemento || !musica?.partitura) return;
 
-    const atualizarLargura = () => {
-      setLarguraVisualizador(elemento.clientWidth);
-    };
+    function atualizarLargura() {
+      const largura = elemento.getBoundingClientRect().width - 24;
 
-    atualizarLargura();
+      if (largura > 0) {
+        setLarguraDisponivel(Math.floor(largura));
+      }
+    }
+
+    const frame = requestAnimationFrame(atualizarLargura);
 
     const observer = new ResizeObserver(atualizarLargura);
     observer.observe(elemento);
 
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [musica?.partitura]);
 
-  // Atualiza o número da página conforme o usuário rola o PDF.
-  useEffect(() => {
-    const container = conteudoPdfRef.current;
-
-    if (!container || !numPaginas) return;
-
-    const observer = new IntersectionObserver(
-      (entradas) => {
-        const visiveis = entradas
-          .filter((entrada) => entrada.isIntersecting)
-          .sort(
-            (a, b) => b.intersectionRatio - a.intersectionRatio
-          );
-
-        if (visiveis.length > 0) {
-          const pagina = Number(
-            visiveis[0].target.dataset.pagina
-          );
-
-          if (pagina) setPaginaAtual(pagina);
-        }
-      },
-      {
-        root: container,
-        threshold: [0.3, 0.5, 0.7]
-      }
-    );
-
-    paginasRef.current.forEach((elemento) => {
-      if (elemento) observer.observe(elemento);
-    });
-
-    return () => observer.disconnect();
-  }, [numPaginas]);
-
-  // Chamado quando o PDF termina de carregar.
   function aoCarregarPdf({ numPages }) {
     setNumPaginas(numPages);
-    setPaginaAtual(1);
+    setZoom(1);
     setErroPdf("");
-    paginasRef.current = [];
   }
 
-  // Navega até uma página específica.
-  function navegarPagina(destino) {
-    const pagina = Math.min(
-      numPaginas,
-      Math.max(1, destino)
-    );
-
-    setPaginaAtual(pagina);
-
-    paginasRef.current[pagina - 1]?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+  function aumentarZoom() {
+    setZoom((atual) => Math.min(2.5, atual + 0.25));
   }
 
-  // Controla o zoom.
-  function alterarZoom(valor) {
-    setZoom((atual) => {
-      const novoZoom = atual + valor;
-      return Math.min(2, Math.max(0.6, novoZoom));
+  function diminuirZoom() {
+    setZoom((atual) => Math.max(0.5, atual - 0.25));
+  }
+
+  function restaurarZoom() {
+    setZoom(1);
+
+    // Volta ao início da partitura ao restaurar o zoom.
+    pdfScrollRef.current?.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth"
     });
   }
 
@@ -164,10 +124,6 @@ export default function Musica() {
   }
 
   const caminhoPdf = obterCaminhoArquivo(musica.partitura);
-
-  const larguraPagina = larguraVisualizador
-    ? Math.round((larguraVisualizador - 32) * zoom)
-    : undefined;
 
   return (
     <main className="musica-page">
@@ -250,46 +206,27 @@ export default function Musica() {
             </div>
 
             {caminhoPdf ? (
-              <div className="pdf-viewer" ref={visualizadorRef}>
+              <div className="pdf-viewer">
 
                 {/* BARRA DE FERRAMENTAS */}
                 <div className="pdf-toolbar">
-                  <div className="pdf-toolbar-group">
-                    <button
-                      type="button"
-                      onClick={() => navegarPagina(paginaAtual - 1)}
-                      disabled={paginaAtual <= 1}
-                      title="Página anterior"
-                    >
-                      <ChevronLeft size={19} />
-                    </button>
-
-                    <span className="pdf-page-counter">
+                  <div className="pdf-toolbar-info">
+                    <FileMusic size={17} />
+                    <span>
                       {numPaginas > 0
-                        ? `${paginaAtual} / ${numPaginas}`
-                        : "Carregando"}
+                        ? `${numPaginas} páginas`
+                        : "Carregando partitura"}
                     </span>
-
-                    <button
-                      type="button"
-                      onClick={() => navegarPagina(paginaAtual + 1)}
-                      disabled={
-                        !numPaginas || paginaAtual >= numPaginas
-                      }
-                      title="Próxima página"
-                    >
-                      <ChevronRight size={19} />
-                    </button>
                   </div>
 
                   <div className="pdf-toolbar-group">
                     <button
                       type="button"
-                      onClick={() => alterarZoom(-0.2)}
-                      disabled={zoom <= 0.6}
+                      onClick={diminuirZoom}
+                      disabled={zoom <= 0.5}
                       title="Diminuir zoom"
                     >
-                      <ZoomOut size={18} />
+                      <ZoomOut size={19} />
                     </button>
 
                     <span className="pdf-zoom-value">
@@ -298,16 +235,16 @@ export default function Musica() {
 
                     <button
                       type="button"
-                      onClick={() => alterarZoom(0.2)}
-                      disabled={zoom >= 2}
+                      onClick={aumentarZoom}
+                      disabled={zoom >= 2.5}
                       title="Aumentar zoom"
                     >
-                      <ZoomIn size={18} />
+                      <ZoomIn size={19} />
                     </button>
 
                     <button
                       type="button"
-                      onClick={() => setZoom(1)}
+                      onClick={restaurarZoom}
                       title="Restaurar zoom"
                     >
                       <RotateCcw size={17} />
@@ -315,10 +252,10 @@ export default function Musica() {
                   </div>
                 </div>
 
-                {/* DOCUMENTO PDF */}
+                {/* DOCUMENTO COM TODAS AS PÁGINAS */}
                 <div
                   className="pdf-viewer-scroll"
-                  ref={conteudoPdfRef}
+                  ref={pdfScrollRef}
                 >
                   {erroPdf ? (
                     <div className="pdf-error">
@@ -333,7 +270,7 @@ export default function Musica() {
                       onLoadError={(error) => {
                         console.error("Erro ao carregar PDF:", error);
                         setErroPdf(
-                          "Não foi possível carregar a partitura. Verifique se o arquivo existe e tente novamente."
+                          "Não foi possível carregar a partitura."
                         );
                       }}
                       loading={
@@ -348,31 +285,31 @@ export default function Musica() {
                       }
                       noData="Nenhuma partitura selecionada."
                     >
-                      {Array.from(
-                        new Array(numPaginas),
-                        (_, indice) => indice + 1
-                      ).map((numero) => (
-                        <div
-                          key={numero}
-                          className="pdf-page-shell"
-                          data-pagina={numero}
-                          ref={(elemento) => {
-                            paginasRef.current[numero - 1] = elemento;
-                          }}
-                        >
-                          <Page
-                            pageNumber={numero}
-                            width={larguraPagina}
-                            renderTextLayer={false}
-                            renderAnnotationLayer={false}
-                            loading={
-                              <div className="pdf-loading">
-                                Carregando página {numero}...
-                              </div>
-                            }
-                          />
+                      {numPaginas > 0 && (
+                        <div className="pdf-document-pages">
+                          {Array.from(
+                            { length: numPaginas },
+                            (_, indice) => indice + 1
+                          ).map((numero) => (
+                            <div className="pdf-page-shell" key={numero}>
+                              <Page
+                                pageNumber={numero}
+                                width={larguraDisponivel || 720}
+                                scale={zoom}
+                                renderMode="canvas"
+                                renderTextLayer={false}
+                                renderAnnotationLayer={false}
+                                onRenderError={(error) => {
+                                  console.error(
+                                    `Erro ao renderizar página ${numero}:`,
+                                    error
+                                  );
+                                }}
+                              />
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      )}
                     </Document>
                   )}
                 </div>

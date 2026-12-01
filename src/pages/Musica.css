@@ -139,49 +139,229 @@
 
 /* VISUALIZADOR DO PDF */
 
+/* =========================================
+   VISUALIZADOR CONTÍNUO DE PARTITURAS
+========================================= */
+
 .painel-partitura {
-  display: flex;
-  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .pdf-viewer {
   width: 100%;
-  height: 750px;
+  max-width: 100%;
+  height: min(80vh, 1100px);
+  min-height: 450px;
+
+  display: flex;
+  flex-direction: column;
+
   overflow: hidden;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  background: #eee;
+  box-sizing: border-box;
+
+  background: #eeeeee;
+  border: 1px solid #e5e1dc;
+  border-radius: 10px;
 }
 
-.pdf-viewer iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: none;
+/* BARRA DE FERRAMENTAS */
+
+.pdf-toolbar {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  padding: 10px 12px;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e5e1dc;
 }
 
-.pdf-external-link {
+.pdf-toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #777;
+  font-size: 12px;
+}
+
+.pdf-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pdf-toolbar button {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: #f5eee7;
-  color: #a66b43;
-  text-decoration: none;
+
+  border: 1px solid #e5e1dc;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #555555;
+
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
-.pdf-empty {
+.pdf-toolbar button:hover:not(:disabled) {
+  background: #f7f1eb;
+  color: #a66b43;
+}
+
+.pdf-toolbar button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pdf-zoom-value {
+  min-width: 43px;
+  text-align: center;
+
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ÁREA DE ROLAGEM */
+
+.pdf-viewer-scroll {
   flex: 1;
-  min-height: 300px;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+
+  overflow-x: auto;
+  overflow-y: auto;
+
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: auto;
+  touch-action: pan-x pan-y;
+}
+
+/* DOCUMENTO CONTÍNUO */
+
+.pdf-document-pages {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 16px;
+
+  width: max-content;
+  min-width: 100%;
+
+  box-sizing: border-box;
+}
+
+/* CADA PÁGINA DO PDF */
+
+.pdf-page-shell {
+  display: flex;
   justify-content: center;
-  color: #999;
+  flex: 0 0 auto;
+
+  width: max-content;
+  max-width: none;
+
+  margin: 0 auto;
+
+  background: #ffffff;
+
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.13);
+}
+
+.pdf-page-shell .react-pdf__Page {
+  flex: 0 0 auto;
+  background: #ffffff;
+}
+
+.pdf-page-shell .react-pdf__Page__canvas {
+  display: block;
+  max-width: none !important;
+  height: auto !important;
+}
+
+/* CARREGAMENTO E ERROS */
+
+.pdf-loading,
+.pdf-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 180px;
+  padding: 25px;
+
+  color: #777;
+  font-size: 14px;
   text-align: center;
 }
+
+.pdf-error {
+  color: #a34444;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+  .pdf-viewer {
+    height: 75vh;
+    min-height: 450px;
+  }
+}
+
+@media (max-width: 600px) {
+  .painel-partitura {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pdf-viewer {
+    width: 100%;
+    height: 75vh;
+    min-height: 400px;
+    max-height: 800px;
+  }
+
+  .pdf-toolbar {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .pdf-toolbar-group {
+    gap: 5px;
+  }
+
+  .pdf-toolbar button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pdf-viewer-scroll {
+    padding: 8px;
+  }
+
+  .pdf-document-pages {
+    gap: 12px;
+  }
+}
+
 
 /* RESPONSIVIDADE */
 
