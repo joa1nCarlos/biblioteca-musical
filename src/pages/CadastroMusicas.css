@@ -1,0 +1,284 @@
+
+.cadastro-page {
+  width: min(100% - 40px, 1000px);
+  margin: 45px auto;
+  color: #292929;
+}
+
+.cadastro-header {
+  margin-bottom: 30px;
+}
+
+.voltar-inicio {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #a66b43;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cadastro-header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.cadastro-header p,
+.cadastro-acordes-titulo p {
+  color: #777;
+  margin: 0;
+}
+
+.github-connection,
+.cadastro-form {
+  background: #fff;
+  border: 1px solid #e8e2da;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.github-connection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.github-connection h3,
+.cadastro-secao h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.github-connection p {
+  color: #777;
+  font-size: 14px;
+  margin: 0;
+}
+
+.github-connection label,
+.cadastro-campo label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.github-connection input,
+.cadastro-campo input[type="text"],
+.cadastro-campo input[type="file"] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+}
+
+.github-connection input {
+  margin-bottom: 12px;
+}
+
+.github-connection small,
+.cadastro-campo small {
+  display: block;
+  color: #888;
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+.status-conectado,
+.status-desconectado {
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.status-conectado {
+  background: #e7f5eb;
+  color: #287443;
+}
+
+.status-desconectado {
+  background: #f3f0eb;
+  color: #777;
+}
+
+.botao-github,
+.botao-desconectar,
+.botao-salvar,
+.botao-cancelar {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.botao-github,
+.botao-salvar {
+  background: #a66b43;
+  color: white;
+}
+
+.botao-github:hover,
+.botao-salvar:hover {
+  background: #8d5835;
+}
+
+.botao-github:disabled,
+.botao-salvar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botao-desconectar {
+  margin-top: 15px;
+  background: #f3eeee;
+  color: #8c4545;
+}
+
+.cadastro-secao + .cadastro-secao {
+  border-top: 1px solid #eee;
+  margin-top: 30px;
+  padding-top: 28px;
+}
+
+.cadastro-campo {
+  margin-top: 22px;
+}
+
+.arquivo-selecionado {
+  color: #39744b !important;
+}
+
+.cadastro-acordes-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.contador-acordes {
+  color: #a66b43;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cadastro-lista-acordes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.cadastro-acorde {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e8e2da;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.cadastro-acorde:hover {
+  border-color: #c49a7b;
+}
+
+.cadastro-acorde.selecionado {
+  background: #faf3ed;
+  border-color: #a66b43;
+  color: #895632;
+}
+
+.cadastro-acorde input {
+  accent-color: #a66b43;
+}
+
+.cadastro-mensagem {
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.cadastro-mensagem.sucesso {
+  background: #eaf6ed;
+  color: #28673d;
+}
+
+.cadastro-mensagem.erro {
+  background: #fbeeee;
+  color: #963c3c;
+}
+
+.cadastro-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.botao-cancelar {
+  background: #f1efec;
+  color: #555;
+}
+
+.aviso-token {
+  text-align: right;
+  color: #999;
+  font-size: 12px;
+}
+
+.link-actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.link-actions a {
+  color: #a66b43;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .cadastro-page {
+    width: calc(100% - 24px);
+    margin: 25px auto;
+  }
+
+  .github-connection,
+  .cadastro-form {
+    padding: 18px;
+  }
+
+  .github-connection-header {
+    flex-direction: column;
+  }
+
+  .cadastro-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .cadastro-acoes > * {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cadastro-acordes-titulo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

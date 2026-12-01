@@ -1,0 +1,326 @@
+
+const OWNER = "joa1nCarlos";
+const REPOSITORY = "biblioteca-musical";
+const BRANCH = "main";
+
+const API_URL = "https://api.github.com";
+
+const HEADERS = {
+  Accept: "application/vnd.github+json",
+  "X-GitHub-Api-Version": "2022-11-28"
+};
+
+// Monta os cabeçalhos de autenticação.
+function obterHeaders(token) {
+  if (!token) {
+    throw new Error("Informe seu token do GitHub.");
+  }
+
+  return {
+    ...HEADERS,
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json"
+  };
+}
+
+// Executa uma requisição à API do GitHub.
+async function requisicaoGitHub(token, endpoint, options = {}) {
+  const resposta = await fetch(`${API_URL}${endpoint}`, {
+    ...options,
+    headers: {
+      ...obterHeaders(token),
+      ...(options.headers || {})
+    }
+  });
+
+  const dados = await resposta.json().catch(() => ({}));
+
+  if (!resposta.ok) {
+    const erro = new Error(
+      dados.message || `Erro na API do GitHub: ${resposta.status}`
+    );
+
+    erro.status = resposta.status;
+
+    if (resposta.status === 401) {
+      erro.message = "Token inválido ou expirado.";
+    } else if (resposta.status === 403) {
+      erro.message =
+        "Acesso negado. Confira a permissão Contents: Read and write do token.";
+    } else if (resposta.status === 404) {
+      erro.message =
+        "Repositório ou arquivo não encontrado. Confira o nome e as permissões do token.";
+    }
+
+    throw erro;
+  }
+
+  return dados;
+}
+
+// Codifica um caminho para a URL da API.
+function codificarCaminho(caminho) {
+  return caminho
+    .split("/")
+    .map((parte) => encodeURIComponent(parte))
+    .join("/");
+}
+
+// Consulta um arquivo no repositório.
+async function obterArquivoGitHub(token, caminho) {
+  const endpoint =
+    `/repos/${OWNER}/${REPOSITORY}/contents/` +
+    `${codificarCaminho(caminho)}?ref=${BRANCH}`;
+
+  try {
+    return await requisicaoGitHub(token, endpoint);
+  } catch (erro) {
+    if (erro.status === 404) {
+      return null;
+    }
+
+    throw erro;
+  }
+}
+
+// Converte Base64 em texto UTF-8.
+function decodificarBase64(conteudo) {
+  const binario = atob(conteudo.replace(/\s/g, ""));
+
+  const bytes = Uint8Array.from(
+    binario,
+    (caractere) => caractere.charCodeAt(0)
+  );
+
+  return new TextDecoder().decode(bytes);
+}
+
+// Converte texto para Base64 UTF-8.
+function textoParaBase64(texto) {
+  const bytes = new TextEncoder().encode(texto);
+
+  let binario = "";
+
+  for (let i = 0; i < bytes.length; i += 32768) {
+    const trecho = bytes.subarray(i, i + 32768);
+    binario += String.fromCharCode(...trecho);
+  }
+
+  return btoa(binario);
+}
+
+// Converte o PDF selecionado para Base64.
+async function arquivoParaBase64(arquivo) {
+  const bytes = new Uint8Array(await arquivo.arrayBuffer());
+
+  let binario = "";
+
+  for (let i = 0; i < bytes.length; i += 32768) {
+    const trecho = bytes.subarray(i, i + 32768);
+    binario += String.fromCharCode(...trecho);
+  }
+
+  return btoa(binario);
+}
+
+// Salva um arquivo no GitHub.
+async function criarArquivoGitHub(
+  token,
+  caminho,
+  conteudoBase64,
+  mensagem,
+  sha = null
+) {
+  const endpoint =
+    `/repos/${OWNER}/${REPOSITORY}/contents/` +
+    codificarCaminho(caminho);
+
+  const corpo = {
+    message: mensagem,
+    content: conteudoBase64,
+    branch: BRANCH
+  };
+
+  // SHA é necessário quando o arquivo já existe e será atualizado.
+  if (sha) {
+    corpo.sha = sha;
+  }
+
+  return await requisicaoGitHub(token, endpoint, {
+    method: "PUT",
+    body: JSON.stringify(corpo)
+  });
+}
+
+// Remove um arquivo enviado caso a atualização do JSON falhe.
+async function removerArquivoGitHub(token, caminho, sha) {
+  const endpoint =
+    `/repos/${OWNER}/${REPOSITORY}/contents/` +
+    codificarCaminho(caminho);
+
+  return await requisicaoGitHub(token, endpoint, {
+    method: "DELETE",
+    body: JSON.stringify({
+      message: "Reverte envio incompleto de partitura",
+      sha,
+      branch: BRANCH
+    })
+  });
+}
+
+// Cadastra a música, envia o PDF e atualiza o JSON.
+export async function cadastrarMusicaNoGitHub({
+  token,
+  nome,
+  arquivo,
+  acordesSelecionados
+}) {
+  if (!nome?.trim()) {
+    throw new Error("Informe o nome da música.");
+  }
+
+  if (!arquivo) {
+    throw new Error("Selecione uma partitura PDF.");
+  }
+
+  if (!arquivo.name.toLowerCase().endsWith(".pdf")) {
+    throw new Error("O arquivo selecionado precisa ser um PDF.");
+  }
+
+  // Limite inicial para evitar arquivos muito grandes no navegador.
+  const limiteArquivo = 20 * 1024 * 1024;
+
+  if (arquivo.size > limiteArquivo) {
+    throw new Error("A partitura deve ter no máximo 20 MB.");
+  }
+
+    // Utiliza o nome original do arquivo selecionado no formulário.
+    const nomeArquivo = arquivo.name.trim();
+
+    if (!nomeArquivo || /[/\\]/.test(nomeArquivo)) {
+    throw new Error("Nome de arquivo PDF inválido.");
+    }
+
+    const caminhoPDF = `public/partituras/${nomeArquivo}`;
+    const caminhoJSON = "public/dados/biblioteca.json";
+
+  // Busca a versão atual do catálogo diretamente no GitHub.
+  const arquivoJSON = await obterArquivoGitHub(token, caminhoJSON);
+
+  if (!arquivoJSON) {
+    throw new Error("O arquivo public/dados/biblioteca.json não foi encontrado.");
+  }
+
+  const biblioteca = JSON.parse(
+    decodificarBase64(arquivoJSON.content)
+  );
+
+  if (!Array.isArray(biblioteca.musicas)) {
+    throw new Error("O catálogo não possui uma lista válida de músicas.");
+  }
+
+  if (!Array.isArray(biblioteca.acordes)) {
+    throw new Error("O catálogo não possui uma lista válida de acordes.");
+  }
+
+  // Verifica se os acordes selecionados realmente existem.
+  const idsDisponiveis = new Set(
+    biblioteca.acordes.map((acorde) => String(acorde.id))
+  );
+
+  const idsSelecionados = acordesSelecionados.map(String);
+
+  const acordesInvalidos = idsSelecionados.filter(
+    (id) => !idsDisponiveis.has(id)
+  );
+
+  if (acordesInvalidos.length > 0) {
+    throw new Error("Um ou mais acordes selecionados não existem no catálogo.");
+  }
+
+  // Evita duplicar uma partitura já cadastrada.
+  const caminhoRelativo = `partituras/${nomeArquivo}`;
+
+  const jaCadastrada = biblioteca.musicas.some(
+    (musica) =>
+      musica.partitura?.replace(/^\/+/, "").toLowerCase() ===
+      caminhoRelativo.toLowerCase()
+  );
+
+  if (jaCadastrada) {
+    throw new Error("Já existe uma música cadastrada com esse nome de arquivo.");
+  }
+
+  // Verifica também se o PDF já existe no repositório.
+  const pdfExistente = await obterArquivoGitHub(token, caminhoPDF);
+
+  if (pdfExistente) {
+    throw new Error("Já existe um PDF com esse nome na pasta de partituras.");
+  }
+
+  // Gera o próximo ID.
+  const maiorId = biblioteca.musicas.reduce((maior, musica) => {
+    const id = Number(musica.id);
+
+    return Number.isFinite(id) ? Math.max(maior, id) : maior;
+  }, 0);
+
+  const novaMusica = {
+    id: maiorId + 1,
+    nome: nome.trim(),
+    partitura: caminhoRelativo,
+    audio: null,
+    acordes: idsSelecionados.map(Number)
+  };
+
+  biblioteca.musicas.push(novaMusica);
+
+  // Primeiro envia o PDF.
+  const conteudoPDF = await arquivoParaBase64(arquivo);
+
+  const resultadoPDF = await criarArquivoGitHub(
+    token,
+    caminhoPDF,
+    conteudoPDF,
+    `Adiciona partitura: ${nome.trim()}`
+  );
+
+  try {
+    // Depois atualiza o catálogo.
+    const novoJSON = textoParaBase64(
+      JSON.stringify(biblioteca, null, 2) + "\n"
+    );
+
+    await criarArquivoGitHub(
+      token,
+      caminhoJSON,
+      novoJSON,
+      `Cadastra música: ${nome.trim()}`,
+      arquivoJSON.sha
+    );
+  } catch (erro) {
+    // Tenta remover o PDF caso o JSON não tenha sido atualizado.
+    try {
+      if (resultadoPDF.content?.sha) {
+        await removerArquivoGitHub(
+          token,
+          caminhoPDF,
+          resultadoPDF.content.sha
+        );
+      }
+    } catch (erroReversao) {
+      throw new Error(
+        `O PDF foi enviado, mas o catálogo não foi atualizado. ` +
+        `A reversão automática também falhou. Confira public/partituras/${nomeArquivo} no GitHub.`,
+        { cause: erroReversao }
+      );
+    }
+
+    throw erro;
+  }
+
+  return {
+    sucesso: true,
+    musica: novaMusica
+  };
+}

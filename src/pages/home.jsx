@@ -94,10 +94,15 @@ export default function Home() {
             Reúna partituras, imagens de acordes e áudios
             em um só lugar.
           </p>
-
-          <a href="#musicas" className="hero-button">
-            Explorar músicas <ArrowRight size={18} />
-          </a>
+          <div >
+            <Link 
+            to="/cadastro-musica"
+            className="home-cadastrar-partitura hero-button"
+          >
+            + Cadastrar partitura
+          </Link>
+          </div>
+          
         </div>
 
         <div className="hero-icon">
@@ -153,8 +158,8 @@ export default function Home() {
             value={busca}
             onChange={(event) => setBusca(event.target.value)}
           />
-        </div>
 
+        </div>
         {erro && <p className="error-message">{erro}</p>}
 
         <div className="music-list">
@@ -176,14 +181,14 @@ export default function Home() {
                 >
                   Ver detalhes
                 </Link>
-              <a
+              <Link
                 href={obterCaminhoArquivo(musica.partitura)}
                 target="_blank"
                 rel="noreferrer"
                 className="pdf-link"
               >
                 Abrir partitura <ArrowRight size={16} />
-              </a>
+              </Link>
             </article>
           ))}
 
