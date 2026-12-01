@@ -2,9 +2,9 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Home from "./pages/Home";
-import Acordes from "./pages/Acordes";
-import Musica from "./pages/Musica";
+import Home from "./pages/home";
+import Acordes from "./pages/acordes";
+import Musica from "./pages/musica";
 
 function App() {
   return (
