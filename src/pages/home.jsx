@@ -172,7 +172,7 @@ export default function Home() {
               </div>
                 <Link
                   to={`/musica/${musica.id}`}
-                  className="sua-classe-css"
+                  className="pdf-link"
                 >
                   Ver detalhes
                 </Link>
