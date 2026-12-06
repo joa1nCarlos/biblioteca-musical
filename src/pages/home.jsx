@@ -95,14 +95,14 @@ export default function Home() {
             em um só lugar.
           </p>
           <div >
-            <Link 
-            to="/cadastro-musica"
-            className="home-cadastrar-partitura hero-button"
-          >
-            + Cadastrar partitura
-          </Link>
+            <Link
+              to="/cadastro-musica"
+              className="home-cadastrar-partitura hero-button"
+            >
+              + Cadastrar partitura
+            </Link>
           </div>
-          
+
         </div>
 
         <div className="hero-icon">
@@ -123,11 +123,11 @@ export default function Home() {
             const Icone = secao.icone;
 
             return (
-                <a
+              <a
                 href={secao.destino === "acordes" ? "/acordes" : `#${secao.destino}`}
                 className="category-card"
                 key={secao.destino}
-                >
+              >
                 <Icone size={30} />
                 <h3>{secao.titulo}</h3>
                 <p>{secao.descricao}</p>
@@ -175,20 +175,22 @@ export default function Home() {
                   {musica.acordes?.length || 0} acordes associados
                 </p>
               </div>
-                <Link
-                  to={`/musica/${musica.id}`}
-                  className="pdf-link"
-                >
-                  Ver detalhes
-                </Link>
               <Link
+                to={`/musica/${musica.id}`}
+                className="pdf-link"
+              >
+                Ver detalhes
+              </Link>
+              {console.log(obterCaminhoArquivo(musica.partitura))}
+              <a
                 href={obterCaminhoArquivo(musica.partitura)}
                 target="_blank"
                 rel="noreferrer"
                 className="pdf-link"
+                title="Abrir PDF original"
               >
-                Abrir partitura <ArrowRight size={16} />
-              </Link>
+                Abrir externo
+              </a>
             </article>
           ))}
 

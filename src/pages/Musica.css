@@ -53,9 +53,9 @@
 
 .musica-layout {
   display: grid;
-  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.5fr);
+  grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
   gap: 22px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .painel-acordes,
@@ -65,6 +65,7 @@
   border: 1px solid #eeeae4;
   border-radius: 12px;
   padding: 22px;
+  max-width: 100%;
 }
 
 .painel-heading {
@@ -407,5 +408,164 @@
 
   .pdf-viewer {
     height: 550px;
+  }
+}
+
+/* COLUNA DE ESTUDO: ACORDES + ÁUDIO */
+
+.coluna-estudo-musical {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.coluna-estudo-musical > section {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* BUSCA DE ACORDES */
+
+.busca-acorde {
+  margin: 18px 0;
+}
+
+.busca-acorde input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 13px;
+  border: 1px solid #e5e1dc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+}
+
+.busca-acorde input:focus {
+  border-color: #a66b43;
+  box-shadow: 0 0 0 2px rgba(166, 107, 67, 0.1);
+}
+
+/* PAINEL DE ÁUDIO */
+
+.painel-audio {
+  background: #fff;
+  border: 1px solid #e8e2da;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.audio-associado {
+  margin-top: 18px;
+}
+
+.audio-associado p {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.audio-associado audio {
+  width: 100%;
+  display: block;
+}
+
+.audio-associado small {
+  display: block;
+  margin-top: 10px;
+  color: #888;
+  overflow-wrap: anywhere;
+}
+
+.audio-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 25px 10px;
+  color: #999;
+  text-align: center;
+}
+
+.audio-vazio p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.audio-cadastro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+}
+
+.audio-cadastro label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.audio-cadastro input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 13px;
+}
+
+.audio-cadastro small {
+  color: #888;
+  font-size: 12px;
+}
+
+.botao-cadastrar-audio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #a66b43;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.botao-cadastrar-audio:hover:not(:disabled) {
+  background: #8d5835;
+}
+
+.botao-cadastrar-audio:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mensagem-audio {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.mensagem-audio.sucesso {
+  background: #eaf6ed;
+  color: #28673d;
+}
+
+.mensagem-audio.erro {
+  background: #fbeeee;
+  color: #963c3c;
+}
+
+@media (max-width: 600px) {
+  .painel-audio {
+    padding: 18px;
+  }
+
+  .audio-cadastro {
+    gap: 14px;
   }
 }

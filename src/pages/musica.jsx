@@ -8,7 +8,9 @@ import {
   ExternalLink,
   ZoomIn,
   ZoomOut,
-  RotateCcw
+  RotateCcw,
+  Volume2,
+  Upload
 } from "lucide-react";
 
 import { Document, Page, pdfjs } from "react-pdf";
@@ -17,6 +19,8 @@ import {
   carregarBiblioteca,
   obterCaminhoArquivo
 } from "../services/bibliotecaService";
+
+import { cadastrarAudioNoGitHub } from "../services/githubService";
 
 import "./Musica.css";
 
@@ -33,7 +37,14 @@ export default function Musica() {
   const [acordes, setAcordes] = useState([]);
   const [erro, setErro] = useState("");
 
-  // Estados do visualizador
+  // Estados do cadastro de áudio
+  const [arquivoAudio, setArquivoAudio] = useState(null);
+  const [enviandoAudio, setEnviandoAudio] = useState(false);
+  const [mensagemAudio, setMensagemAudio] = useState(null);
+
+  const inputAudioRef = useRef(null);
+
+  // Estados do visualizador PDF
   const [numPaginas, setNumPaginas] = useState(0);
   const [zoom, setZoom] = useState(1);
   const [larguraDisponivel, setLarguraDisponivel] = useState(720);
@@ -65,7 +76,7 @@ export default function Musica() {
       .catch((error) => setErro(error.message));
   }, [id]);
 
-  // Mede a área interna disponível para desenhar o PDF.
+  // Mede a largura disponível para renderizar a partitura
   useEffect(() => {
     const elemento = pdfScrollRef.current;
 
@@ -90,12 +101,14 @@ export default function Musica() {
     };
   }, [musica?.partitura]);
 
+  // Quando o PDF termina de carregar
   function aoCarregarPdf({ numPages }) {
     setNumPaginas(numPages);
     setZoom(1);
     setErroPdf("");
   }
 
+  // Controles de zoom
   function aumentarZoom() {
     setZoom((atual) => Math.min(2.5, atual + 0.25));
   }
@@ -107,12 +120,71 @@ export default function Musica() {
   function restaurarZoom() {
     setZoom(1);
 
-    // Volta ao início da partitura ao restaurar o zoom.
     pdfScrollRef.current?.scrollTo({
       top: 0,
       left: 0,
       behavior: "smooth"
     });
+  }
+
+  // Envia o áudio para o GitHub e associa à música
+  async function salvarAudio() {
+    if (!arquivoAudio) {
+      setMensagemAudio({
+        tipo: "erro",
+        texto: "Selecione um arquivo de áudio."
+      });
+      return;
+    }
+
+    const token = localStorage.getItem(
+      "biblioteca-musical.github-token"
+    );
+
+    if (!token) {
+      setMensagemAudio({
+        tipo: "erro",
+        texto: "Conecte seu GitHub pela página de cadastro de partituras."
+      });
+      return;
+    }
+
+    try {
+      setEnviandoAudio(true);
+      setMensagemAudio(null);
+
+      const resultado = await cadastrarAudioNoGitHub({
+        token,
+        musicaId: musica.id,
+        arquivo: arquivoAudio
+      });
+
+      // Atualiza a música na própria tela
+      setMusica((atual) => ({
+        ...atual,
+        audio: resultado.audio
+      }));
+
+      setArquivoAudio(null);
+
+      if (inputAudioRef.current) {
+        inputAudioRef.current.value = "";
+      }
+
+      setMensagemAudio({
+        tipo: "sucesso",
+        texto: "Áudio enviado e associado à música com sucesso!"
+      });
+
+    } catch (erro) {
+      setMensagemAudio({
+        tipo: "erro",
+        texto: erro.message || "Erro ao cadastrar o áudio."
+      });
+
+    } finally {
+      setEnviandoAudio(false);
+    }
   }
 
   if (erro) {
@@ -124,6 +196,10 @@ export default function Musica() {
   }
 
   const caminhoPdf = obterCaminhoArquivo(musica.partitura);
+
+  const caminhoAudio = musica.audio
+    ? obterCaminhoArquivo(musica.audio)
+    : null;
 
   return (
     <main className="musica-page">
@@ -141,50 +217,149 @@ export default function Musica() {
 
       <section className="musica-content">
         <span className="eyebrow">DETALHES DA MÚSICA</span>
+
         <h1>{musica.nome}</h1>
 
         <div className="musica-layout">
 
-          {/* BLOCO DA ESQUERDA: ACORDES */}
-          <section className="painel-acordes">
-            <div className="painel-heading">
-              <div>
-                <span className="eyebrow">ESTUDO MUSICAL</span>
-                <h2>Acordes</h2>
+          {/* COLUNA ESQUERDA: ACORDES E ÁUDIO */}
+          <div className="coluna-estudo-musical">
+
+            {/* BLOCO DOS ACORDES */}
+            <section className="painel-acordes">
+              <div className="painel-heading">
+                <div>
+                  <span className="eyebrow">ESTUDO MUSICAL</span>
+                  <h2>Acordes</h2>
+                </div>
+
+                <span className="painel-counter">
+                  {acordes.length}
+                </span>
               </div>
 
-              <span className="painel-counter">
-                {acordes.length}
-              </span>
-            </div>
+              {acordes.length > 0 ? (
+                <div className="musica-acordes-grid">
+                  {acordes.map((acorde) => (
+                    <article
+                      className="musica-acorde-card"
+                      key={acorde.id}
+                    >
+                      <div className="musica-acorde-image">
+                        <img
+                          src={obterCaminhoArquivo(acorde.imagem)}
+                          alt={`Acorde ${acorde.nome}`}
+                        />
+                      </div>
 
-            {acordes.length > 0 ? (
-              <div className="musica-acordes-grid">
-                {acordes.map((acorde) => (
-                  <article
-                    className="musica-acorde-card"
-                    key={acorde.id}
+                      <h3>{acorde.nome}</h3>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="sem-acordes">
+                  <Music2 size={35} />
+                  <p>Nenhum acorde associado a esta música.</p>
+                </div>
+              )}
+            </section>
+
+            {/* BLOCO DE ÁUDIO */}
+            <section className="painel-audio">
+              <div className="painel-heading">
+                <div>
+                  <span className="eyebrow">ESTUDO MUSICAL</span>
+                  <h2>Áudio da música</h2>
+                </div>
+
+                <Volume2 size={22} />
+              </div>
+
+              {/* Áudio já cadastrado */}
+              {caminhoAudio ? (
+                <div className="audio-associado">
+                  <p>Áudio cadastrado</p>
+
+                  <audio
+                    key={caminhoAudio}
+                    controls
+                    preload="metadata"
+                    src={caminhoAudio}
+                  />
+
+                  <small>
+                    {musica.audio.split("/").pop()}
+                  </small>
+                </div>
+              ) : (
+                <div className="audio-vazio">
+                  <Volume2 size={30} />
+
+                  <p>
+                    Nenhum áudio associado a esta música.
+                  </p>
+                </div>
+              )}
+
+              {/* Cadastro ou substituição do áudio */}
+              <div className="audio-cadastro">
+                <label htmlFor="arquivo-audio">
+                  Selecionar áudio
+                </label>
+
+                <input
+                  ref={inputAudioRef}
+                  id="arquivo-audio"
+                  type="file"
+                  accept=".mp3,.wav,.m4a,.ogg,.flac,.aac,.opus,audio/*"
+                  onChange={(evento) => {
+                    setArquivoAudio(
+                      evento.target.files?.[0] || null
+                    );
+
+                    setMensagemAudio(null);
+                  }}
+                />
+
+                {arquivoAudio && (
+                  <small>
+                    Arquivo selecionado: {arquivoAudio.name}
+                  </small>
+                )}
+
+                <button
+                  type="button"
+                  className="botao-cadastrar-audio"
+                  onClick={salvarAudio}
+                  disabled={!arquivoAudio || enviandoAudio}
+                >
+                  <Upload size={17} />
+
+                  {enviandoAudio
+                    ? "Enviando para o GitHub..."
+                    : caminhoAudio
+                      ? "Substituir áudio"
+                      : "Cadastrar áudio"}
+                </button>
+
+                {mensagemAudio && (
+                  <p
+                    className={`mensagem-audio ${mensagemAudio.tipo}`}
                   >
-                    <div className="musica-acorde-image">
-                      <img
-                        src={obterCaminhoArquivo(acorde.imagem)}
-                        alt={`Acorde ${acorde.nome}`}
-                      />
-                    </div>
+                    {mensagemAudio.texto}
+                  </p>
+                )}
 
-                    <h3>{acorde.nome}</h3>
-                  </article>
-                ))}
+                <small>
+                  Formatos: MP3, WAV, M4A, OGG, FLAC, AAC e OPUS.
+                  Limite: 20 MB.
+                </small>
               </div>
-            ) : (
-              <div className="sem-acordes">
-                <Music2 size={35} />
-                <p>Nenhum acorde associado a esta música.</p>
-              </div>
-            )}
-          </section>
+            </section>
 
-          {/* BLOCO DA DIREITA: PARTITURA */}
+          </div>
+
+          {/* COLUNA DIREITA: PARTITURA */}
           <section className="painel-partitura">
             <div className="painel-heading">
               <div>
@@ -212,6 +387,7 @@ export default function Musica() {
                 <div className="pdf-toolbar">
                   <div className="pdf-toolbar-info">
                     <FileMusic size={17} />
+
                     <span>
                       {numPaginas > 0
                         ? `${numPaginas} páginas`
@@ -268,7 +444,11 @@ export default function Musica() {
                       file={caminhoPdf}
                       onLoadSuccess={aoCarregarPdf}
                       onLoadError={(error) => {
-                        console.error("Erro ao carregar PDF:", error);
+                        console.error(
+                          "Erro ao carregar PDF:",
+                          error
+                        );
+
                         setErroPdf(
                           "Não foi possível carregar a partitura."
                         );
@@ -291,7 +471,10 @@ export default function Musica() {
                             { length: numPaginas },
                             (_, indice) => indice + 1
                           ).map((numero) => (
-                            <div className="pdf-page-shell" key={numero}>
+                            <div
+                              className="pdf-page-shell"
+                              key={numero}
+                            >
                               <Page
                                 pageNumber={numero}
                                 width={larguraDisponivel || 720}
@@ -317,6 +500,7 @@ export default function Musica() {
             ) : (
               <div className="pdf-empty">
                 <FileMusic size={45} />
+
                 <p>
                   Esta música ainda não possui partitura cadastrada.
                 </p>

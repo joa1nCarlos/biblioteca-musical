@@ -323,4 +323,167 @@ export async function cadastrarMusicaNoGitHub({
     sucesso: true,
     musica: novaMusica
   };
+
+  
+}
+
+export async function cadastrarAudioNoGitHub({
+  token,
+  musicaId,
+  arquivo
+}) {
+  if (!token) {
+    throw new Error("Token do GitHub não encontrado.");
+  }
+
+  if (!arquivo) {
+    throw new Error("Selecione um arquivo de áudio.");
+  }
+
+  const extensoesPermitidas = [
+    ".mp3",
+    ".wav",
+    ".m4a",
+    ".ogg",
+    ".flac",
+    ".aac",
+    ".opus"
+  ];
+
+  const nomeOriginal = arquivo.name.trim();
+  const extensao = nomeOriginal
+    .slice(nomeOriginal.lastIndexOf("."))
+    .toLowerCase();
+
+  if (!extensoesPermitidas.includes(extensao)) {
+    throw new Error("Formato de áudio não permitido.");
+  }
+
+  const limiteArquivo = 20 * 1024 * 1024;
+
+  if (arquivo.size > limiteArquivo) {
+    throw new Error("O áudio deve ter no máximo 20 MB.");
+  }
+
+  // Evita caracteres inválidos no caminho do repositório.
+  const nomeSeguro = nomeOriginal
+    .split("")
+    .map((caractere) =>
+      /[<>:"/\\|?*]/.test(caractere) || caractere.charCodeAt(0) <= 31
+        ? "_"
+        : caractere
+    )
+    .join("")
+    .trim();
+
+  const nomeArquivo = `${musicaId}-${nomeSeguro}`;
+
+  const caminhoRelativo = `audios/${nomeArquivo}`;
+  const caminhoGitHub = `public/${caminhoRelativo}`;
+  const caminhoJSON = "public/dados/biblioteca.json";
+
+  // Busca o catálogo atual.
+  const arquivoJSON = await obterArquivoGitHub(
+    token,
+    caminhoJSON
+  );
+
+  if (!arquivoJSON?.content) {
+    throw new Error("Não foi possível localizar biblioteca.json.");
+  }
+
+  const biblioteca = JSON.parse(
+    decodificarBase64(arquivoJSON.content)
+  );
+
+  if (!Array.isArray(biblioteca.musicas)) {
+    throw new Error("Lista de músicas inválida.");
+  }
+
+  // Localiza a música que receberá o áudio.
+  const musica = biblioteca.musicas.find(
+    (item) => Number(item.id) === Number(musicaId)
+  );
+
+  if (!musica) {
+    throw new Error("Música não encontrada no catálogo.");
+  }
+
+  // Verifica se já existe um arquivo com esse caminho.
+  const audioExistente = await obterArquivoGitHub(
+    token,
+    caminhoGitHub
+  );
+
+  const audioAtual = String(musica.audio || "")
+    .replace(/^\/+/, "")
+    .replace(/^public\//, "");
+
+  // Não permite sobrescrever o arquivo de outra música.
+  if (
+    audioExistente &&
+    audioAtual !== caminhoRelativo
+  ) {
+    throw new Error(
+      "Já existe um arquivo com esse nome no repositório. " +
+      "Renomeie o áudio antes de enviar."
+    );
+  }
+
+  // Converte o arquivo para Base64.
+  const conteudoAudio = await arquivoParaBase64(arquivo);
+
+  // Envia o áudio ao GitHub.
+  const resultadoAudio = await criarArquivoGitHub(
+    token,
+    caminhoGitHub,
+    conteudoAudio,
+    `Adiciona áudio à música: ${musica.nome}`,
+    audioExistente?.sha || null
+  );
+
+  // Atualiza a associação no JSON.
+  const audioAnterior = musica.audio;
+
+  musica.audio = caminhoRelativo;
+
+  try {
+    const novoJSON = textoParaBase64(
+      JSON.stringify(biblioteca, null, 2) + "\n"
+    );
+
+    await criarArquivoGitHub(
+      token,
+      caminhoJSON,
+      novoJSON,
+      `Associa áudio à música: ${musica.nome}`,
+      arquivoJSON.sha
+    );
+  } catch (erro) {
+    // Se foi um arquivo novo, tenta removê-lo.
+    if (!audioExistente && resultadoAudio.content?.sha) {
+      try {
+        await removerArquivoGitHub(
+          token,
+          caminhoGitHub,
+          resultadoAudio.content.sha
+        );
+      } catch (erroReversao) {
+        throw new Error(
+          "O áudio foi enviado, mas não foi possível atualizar " +
+          "o JSON nem reverter o envio. Confira o repositório.",
+          { cause: erroReversao }
+        );
+      }
+    }
+
+    musica.audio = audioAnterior;
+    throw erro;
+  }
+
+  return {
+    sucesso: true,
+    musicaId: musica.id,
+    audio: caminhoRelativo
+  };
 }

@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import GitHubConnection from "../components/GitHubConnection";
 import { carregarBiblioteca } from "../services/bibliotecaService";
 import { cadastrarMusicaNoGitHub } from "../services/githubService";
+import { useNavigate } from "react-router-dom";
 
 import "./CadastroMusicas.css";
 
@@ -19,6 +20,8 @@ function CadastroMusica() {
     musicas: [],
     acordes: []
   });
+
+  const navigate = useNavigate();
 
   const [nome, setNome] = useState("");
   const [arquivo, setArquivo] = useState(null);
@@ -131,6 +134,7 @@ function CadastroMusica() {
       if (inputArquivoRef.current) {
         inputArquivoRef.current.value = "";
       }
+      navigate("/");
 
     } catch (erro) {
       setMensagem({
