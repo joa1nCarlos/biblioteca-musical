@@ -226,17 +226,27 @@ export default function Musica() {
           <div className="coluna-estudo-musical">
 
             {/* BLOCO DOS ACORDES */}
-            <section className="painel-acordes">
+            <section className="painel-acordes">  
               <div className="painel-heading">
                 <div>
                   <span className="eyebrow">ESTUDO MUSICAL</span>
                   <h2>Acordes</h2>
                 </div>
 
-                <span className="painel-counter">
-                  {acordes.length}
-                </span>
+                <div className="painel-acordes-acoes">
+                  <span className="painel-counter">
+                    {acordes.length}
+                  </span>
+
+                  <Link
+                    to={`/associacoes/${musica.id}`}
+                    className="botao-associar-acordes"
+                  >
+                    Associar acordes
+                  </Link>
+                </div>
               </div>
+
 
               {acordes.length > 0 ? (
                 <div className="musica-acordes-grid">

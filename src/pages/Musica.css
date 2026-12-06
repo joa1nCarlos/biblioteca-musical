@@ -569,3 +569,34 @@
     gap: 14px;
   }
 }
+
+.painel-acordes-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.botao-associar-acordes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 13px;
+  border-radius: 7px;
+  background: #fff3e3;
+  color: #b85f05;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.botao-associar-acordes:hover {
+  background: #ffe6c5;
+}
+
+@media (max-width: 450px) {
+  .painel-acordes-acoes {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

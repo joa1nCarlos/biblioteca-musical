@@ -487,3 +487,90 @@ export async function cadastrarAudioNoGitHub({
     audio: caminhoRelativo
   };
 }
+
+export async function atualizarAcordesDaMusicaNoGitHub({
+  token,
+  musicaId,
+  acordesSelecionados
+}) {
+  if (!token) {
+    throw new Error("Token do GitHub não encontrado.");
+  }
+
+  if (!Array.isArray(acordesSelecionados)) {
+    throw new Error("A lista de acordes selecionados é inválida.");
+  }
+
+  const caminhoJSON = "public/dados/biblioteca.json";
+
+  // Busca a versão mais recente do catálogo no GitHub.
+  const arquivoJSON = await obterArquivoGitHub(
+    token,
+    caminhoJSON
+  );
+
+  if (!arquivoJSON?.content) {
+    throw new Error("Não foi possível localizar biblioteca.json.");
+  }
+
+  const biblioteca = JSON.parse(
+    decodificarBase64(arquivoJSON.content)
+  );
+
+  if (
+    !Array.isArray(biblioteca.musicas) ||
+    !Array.isArray(biblioteca.acordes)
+  ) {
+    throw new Error("Estrutura do catálogo inválida.");
+  }
+
+  // Localiza a música que será atualizada.
+  const musica = biblioteca.musicas.find(
+    (item) => Number(item.id) === Number(musicaId)
+  );
+
+  if (!musica) {
+    throw new Error("Música não encontrada no catálogo.");
+  }
+
+  // Remove IDs duplicados e normaliza os valores.
+  const idsSelecionados = [
+    ...new Set(acordesSelecionados.map(Number))
+  ];
+
+  // Confere se todos os acordes existem.
+  const idsDisponiveis = new Set(
+    biblioteca.acordes.map((acorde) => Number(acorde.id))
+  );
+
+  const acordesInvalidos = idsSelecionados.filter(
+    (id) => !idsDisponiveis.has(id)
+  );
+
+  if (acordesInvalidos.length > 0) {
+    throw new Error(
+      "Um ou mais acordes selecionados não existem no catálogo."
+    );
+  }
+
+  // Altera somente os acordes associados à música.
+  musica.acordes = idsSelecionados;
+
+  const novoJSON = textoParaBase64(
+    JSON.stringify(biblioteca, null, 2) + "\n"
+  );
+
+  await criarArquivoGitHub(
+    token,
+    caminhoJSON,
+    novoJSON,
+    `Atualiza acordes associados à música: ${musica.nome}`,
+    arquivoJSON.sha
+  );
+
+  return {
+    sucesso: true,
+    musicaId: musica.id,
+    acordes: idsSelecionados
+  };
+}

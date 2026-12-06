@@ -1,0 +1,427 @@
+
+.associacoes-page {
+  min-height: 100vh;
+  background: #faf9f7;
+  color: #292521;
+}
+
+.associacoes-header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #eee9e3;
+}
+
+.associacoes-voltar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #68615a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.associacoes-voltar:hover {
+  color: #d97706;
+}
+
+.associacoes-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d97706;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.associacoes-content {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 55px 25px 70px;
+}
+
+.associacoes-content > .eyebrow {
+  color: #d97706;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.associacoes-content h1 {
+  margin: 12px 0 8px;
+  font-size: 36px;
+}
+
+.associacoes-subtitulo {
+  color: #827970;
+  margin-bottom: 22px;
+}
+
+.associacoes-musica {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: #fff3e3;
+  color: #a95c0a;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.associacoes-resumo {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.associacoes-resumo > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 17px;
+  background: white;
+  border: 1px solid #eee9e3;
+  border-radius: 10px;
+}
+
+.associacoes-resumo strong {
+  font-size: 25px;
+}
+
+.associacoes-resumo span {
+  color: #827970;
+  font-size: 13px;
+}
+
+.associacoes-busca {
+  height: 50px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid #e8e2db;
+  border-radius: 9px;
+  color: #8b8177;
+  margin-bottom: 20px;
+}
+
+.associacoes-busca input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #292521;
+  font-size: 15px;
+}
+
+.associacoes-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.associacao-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px;
+  background: white;
+  border: 1px solid #eee9e3;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.associacao-card:hover {
+  border-color: #e6b36f;
+}
+
+.associacao-card.selecionado {
+  border-color: #d97706;
+  background: #fffaf2;
+}
+
+.associacao-card input {
+  width: 18px;
+  height: 18px;
+  accent-color: #d97706;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.associacao-imagem {
+  width: 95px;
+  height: 85px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.associacao-imagem img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.associacao-info {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.associacao-info strong {
+  font-size: 15px;
+}
+
+.associacao-info span {
+  font-size: 12px;
+  color: #827970;
+}
+
+.associacao-indicador {
+  width: 25px;
+  color: #d97706;
+  flex-shrink: 0;
+}
+
+.associacoes-vazio {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+  color: #827970;
+}
+
+.associacoes-erro {
+  padding: 12px;
+  color: #b42318;
+  background: #fff0ee;
+  border-radius: 8px;
+}
+
+.associacoes-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eee9e3;
+}
+
+.associacoes-rodape > span {
+  color: #827970;
+  font-size: 14px;
+}
+
+.associacoes-rodape button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #d97706;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.associacoes-rodape button:hover:not(:disabled) {
+  background: #b85f05;
+}
+
+.associacoes-rodape button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .associacoes-header {
+    padding: 0 17px;
+  }
+
+  .associacoes-brand {
+    font-size: 14px;
+  }
+
+  .associacoes-content {
+    padding: 35px 16px 50px;
+  }
+
+  .associacoes-content h1 {
+    font-size: 29px;
+  }
+
+  .associacoes-lista {
+    grid-template-columns: 1fr;
+  }
+
+  .associacoes-resumo {
+    gap: 9px;
+  }
+
+  .associacoes-resumo > div {
+    padding: 13px;
+  }
+
+  .associacoes-rodape {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .associacoes-rodape button {
+    width: 100%;
+  }
+}
+
+.associacoes-musica-atual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 18px;
+  margin: 22px 0;
+  border-radius: 9px;
+  background: #fff3e3;
+  color: #b85f05;
+}
+
+.associacoes-contador {
+  color: #d97706;
+  font-weight: 700;
+}
+
+.acorde-card.acorde-associado {
+  border: 1px solid #d97706;
+}
+
+.botao-alternar-associacao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 9px 13px;
+  border: 1px solid #d97706;
+  border-radius: 7px;
+  background: #fff3e3;
+  color: #b85f05;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao-alternar-associacao:hover {
+  background: #ffe6c5;
+}
+
+.botao-alternar-associacao.associado {
+  background: #d97706;
+  color: white;
+}
+
+.botao-alternar-associacao.associado:hover {
+  background: #b85f05;
+}
+
+.associacoes-total {
+  margin-top: 30px;
+  padding: 18px;
+  text-align: center;
+  color: #756d65;
+  border-top: 1px solid #eee9e3;
+}
+
+.associacoes-salvar {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.associacoes-salvar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #d97706;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.associacoes-salvar button:hover:not(:disabled) {
+  background: #b85f05;
+}
+
+.associacoes-salvar button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Organiza o nome e o botão dentro do card */
+.associacoes-page .acorde-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  text-align: center;
+  padding: 12px 10px 15px;
+  box-sizing: border-box;
+}
+
+/* Nome do acorde */
+.associacoes-page .acorde-card-info h2 {
+  margin: 0;
+  text-align: center;
+}
+
+/* Botão centralizado abaixo do nome */
+.associacoes-page .botao-alternar-associacao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 145px;
+  min-height: 38px;
+  margin: 0;
+  padding: 9px 14px;
+  border: 1px solid #d97706;
+  border-radius: 8px;
+  background: #fff3e3;
+  color: #b85f05;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.associacoes-page .botao-alternar-associacao:hover {
+  transform: translateY(-2px);
+  background: #ffe6c5;
+}
+
+.associacoes-page .botao-alternar-associacao.associado {
+  background: #d97706;
+  color: white;
+}
+
+.associacoes-page .botao-alternar-associacao.associado:hover {
+  background: #b85f05;
+}
