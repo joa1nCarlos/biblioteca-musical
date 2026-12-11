@@ -39,6 +39,18 @@
       "partitura": "partituras/Sentimental - Los Hermanos.pdf",
       "audio": "audios/5-levada.ogg",
       "acordes": []
+    },
+    {
+      "id": 6,
+      "nome": "Meu abrigo - Melim",
+      "partitura": "partituras/meu abrigo - melim.pdf",
+      "audio": null,
+      "acordes": [
+        1,
+        2,
+        10,
+        5
+      ]
     }
   ],
   "acordes": [
