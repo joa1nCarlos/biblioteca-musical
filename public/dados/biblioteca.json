@@ -38,9 +38,33 @@
       "nome": "Sentimental - Los Hermanos",
       "partitura": "partituras/Sentimental - Los Hermanos.pdf",
       "audio": "audios/5-levada.ogg",
+      "acordes": []
+    },
+    {
+      "id": 6,
+      "nome": "Meu abrigo - Melim",
+      "partitura": "partituras/meu abrigo - melim.pdf",
+      "audio": null,
       "acordes": [
-        10
+        1,
+        2,
+        10,
+        5
       ]
+    },
+    {
+      "id": 7,
+      "nome": "Porque não eu - Leoni",
+      "partitura": "partituras/Porquê Não Eu.pdf",
+      "audio": null,
+      "acordes": []
+    },
+    {
+      "id": 8,
+      "nome": "casa pré-fabricada - Los Hermanos",
+      "partitura": "partituras/Casa Pre-Fabricada.pdf",
+      "audio": null,
+      "acordes": []
     }
   ],
   "acordes": [
