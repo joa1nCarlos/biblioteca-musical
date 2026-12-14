@@ -58,6 +58,13 @@
       "partitura": "partituras/Porquê Não Eu.pdf",
       "audio": null,
       "acordes": []
+    },
+    {
+      "id": 8,
+      "nome": "casa pré-fabricada - Los Hermanos",
+      "partitura": "partituras/Casa Pre-Fabricada.pdf",
+      "audio": null,
+      "acordes": []
     }
   ],
   "acordes": [
