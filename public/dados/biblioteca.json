@@ -51,6 +51,13 @@
         10,
         5
       ]
+    },
+    {
+      "id": 7,
+      "nome": "Casa pré-fabricada - Los Hermanos",
+      "partitura": "partituras/Casa Pre-Fabricada.pdf",
+      "audio": null,
+      "acordes": []
     }
   ],
   "acordes": [
