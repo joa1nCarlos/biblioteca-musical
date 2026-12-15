@@ -196,6 +196,14 @@
       "categorias": [
         "maior"
       ]
+    },
+    {
+      "id": 18,
+      "nome": "Sol 5 (G5)",
+      "imagem": "acordes/sol-5-g5.webp",
+      "categorias": [
+        "maior"
+      ]
     }
   ]
 }
