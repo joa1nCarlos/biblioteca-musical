@@ -31,7 +31,12 @@
       "nome": "Porque não eu - Leoni",
       "partitura": "partituras/Porquê Não Eu.pdf",
       "audio": null,
-      "acordes": []
+      "acordes": [
+        16,
+        17,
+        15,
+        5
+      ]
     },
     {
       "id": 9,
