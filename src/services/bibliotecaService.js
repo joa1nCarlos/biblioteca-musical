@@ -9,7 +9,10 @@ export function obterCaminhoArquivo(caminho) {
 
 export async function carregarBiblioteca() {
   const resposta = await fetch(
-    `${BASE_URL}dados/biblioteca.json`
+    `${import.meta.env.BASE_URL}dados/biblioteca.json`,
+    {
+      cache: 'no-cache'
+    }
   );
 
   if (!resposta.ok) {
