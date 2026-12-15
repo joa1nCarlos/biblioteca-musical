@@ -222,6 +222,14 @@
       "categorias": [
         "menor"
       ]
+    },
+    {
+      "id": 21,
+      "nome": "Mi maior 5 (E5)",
+      "imagem": "acordes/mi-maior-5-e5.webp",
+      "categorias": [
+        "maior"
+      ]
     }
   ]
 }
