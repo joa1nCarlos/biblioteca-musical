@@ -183,6 +183,14 @@
       "categorias": [
         "maior"
       ]
+    },
+    {
+      "id": 17,
+      "nome": "Si 7 (B7)",
+      "imagem": "acordes/si-7-b7.webp",
+      "categorias": [
+        "maior"
+      ]
     }
   ]
 }
