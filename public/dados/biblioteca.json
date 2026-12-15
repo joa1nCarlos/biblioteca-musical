@@ -167,6 +167,14 @@
       "categorias": [
         "menor"
       ]
+    },
+    {
+      "id": 15,
+      "nome": "Dó 9 (C9)",
+      "imagem": "acordes/do-9-c9.webp",
+      "categorias": [
+        "maior"
+      ]
     }
   ]
 }
