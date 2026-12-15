@@ -167,14 +167,6 @@
       "categorias": [
         "menor"
       ]
-    },
-    {
-      "id": 15,
-      "nome": "F5",
-      "imagem": "acordes/f5.webp",
-      "categorias": [
-        "maior"
-      ]
     }
   ]
 }
