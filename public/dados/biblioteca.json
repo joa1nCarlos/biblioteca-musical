@@ -204,6 +204,16 @@
       "categorias": [
         "maior"
       ]
+    },
+    {
+      "id": 19,
+      "nome": "Fá# 5+ (F#5+)",
+      "imagem": "acordes/fa-sustenido-5-f-sustenido-5.webp",
+      "categorias": [
+        "sustenido",
+        "maior",
+        "aumentado"
+      ]
     }
   ]
 }
