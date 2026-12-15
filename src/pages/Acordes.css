@@ -203,3 +203,361 @@
     font-size: 12px;
   }
 }
+
+/* =========================================
+   CABEÇALHO E BOTÃO DE CADASTRO
+========================================= */
+
+.acordes-titulo-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.btn-cadastrar-acorde {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 19px;
+  border: none;
+  border-radius: 8px;
+  background: #a66b43;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.btn-cadastrar-acorde:hover {
+  background: #8f5835;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   MODAL DE CADASTRO
+========================================= */
+
+.modal-acorde-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+
+.modal-acorde-container {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 15px 50px #00000025;
+  animation: modalAcordeEntrada 0.2s ease;
+}
+
+@keyframes modalAcordeEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-acorde-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.modal-acorde-header h2 {
+  margin: 0 0 7px;
+  font-size: 23px;
+  color: #252525;
+}
+
+.modal-acorde-header p {
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.modal-acorde-fechar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: #f5f3f0;
+  color: #666;
+  cursor: pointer;
+}
+
+.modal-acorde-fechar:hover {
+  background: #eee8e2;
+  color: #a66b43;
+}
+
+/* =========================================
+   CAMPOS
+========================================= */
+
+.modal-acorde-campo {
+  margin-bottom: 22px;
+}
+
+.modal-acorde-campo > label:first-child {
+  display: block;
+  margin-bottom: 9px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal-acorde-campo > input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e8e2da;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: #252525;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.modal-acorde-campo > input[type="text"]:focus {
+  border-color: #a66b43;
+  box-shadow: 0 0 0 3px #a66b4315;
+}
+
+/* =========================================
+   UPLOAD DA IMAGEM
+========================================= */
+
+.modal-acorde-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 125px;
+  padding: 20px;
+  border: 2px dashed #e4d9ce;
+  border-radius: 10px;
+  background: #faf9f7;
+  color: #a66b43;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.modal-acorde-upload:hover {
+  border-color: #a66b43;
+  background: #f8f3ef;
+}
+
+.modal-acorde-upload span {
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.modal-acorde-upload small {
+  color: #999;
+  font-size: 11px;
+}
+
+/* =========================================
+   PRÉVIA DA IMAGEM
+========================================= */
+
+.modal-acorde-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid #eeeae4;
+  border-radius: 10px;
+  background: #faf9f7;
+}
+
+.modal-acorde-preview img {
+  width: 100%;
+  max-height: 190px;
+  object-fit: contain;
+}
+
+.modal-acorde-preview button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #f5e9e5;
+  color: #a34836;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.modal-acorde-preview button:hover {
+  background: #f0dcd5;
+}
+
+/* =========================================
+   CATEGORIAS
+========================================= */
+
+.modal-acorde-categorias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.modal-acorde-categoria {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid #eeeae4;
+  border-radius: 8px;
+  background: #fff;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-acorde-categoria:has(input:checked) {
+  border-color: #a66b43;
+  background: #faf4ef;
+  color: #a66b43;
+}
+
+.modal-acorde-categoria input {
+  accent-color: #a66b43;
+}
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.modal-acorde-erro,
+.modal-acorde-sucesso {
+  padding: 11px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.modal-acorde-erro {
+  background: #fff0ee;
+  color: #b44335;
+}
+
+.modal-acorde-sucesso {
+  background: #edf8ef;
+  color: #347a43;
+}
+
+/* =========================================
+   BOTÕES DO MODAL
+========================================= */
+
+.modal-acorde-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.modal-acorde-acoes button {
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.modal-acorde-cancelar {
+  border: 1px solid #e8e2da;
+  background: white;
+  color: #666;
+}
+
+.modal-acorde-cancelar:hover {
+  background: #f5f3f0;
+}
+
+.modal-acorde-salvar {
+  border: none;
+  background: #a66b43;
+  color: white;
+}
+
+.modal-acorde-salvar:hover {
+  background: #8f5835;
+}
+
+.modal-acorde-acoes button:disabled,
+.modal-acorde-fechar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+  .acordes-titulo-container {
+    align-items: flex-start;
+  }
+
+  .btn-cadastrar-acorde {
+    width: 100%;
+  }
+
+  .modal-acorde-container {
+    padding: 21px;
+  }
+
+  .modal-acorde-categorias {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-acorde-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .modal-acorde-acoes button {
+    width: 100%;
+  }
+}
+

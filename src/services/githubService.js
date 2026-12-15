@@ -67,10 +67,10 @@ function codificarCaminho(caminho) {
 }
 
 // Consulta um arquivo no repositório.
-async function obterArquivoGitHub(token, caminho) {
+async function obterArquivoGitHub(token, caminho, ref = BRANCH) {
   const endpoint =
     `/repos/${OWNER}/${REPOSITORY}/contents/` +
-    `${codificarCaminho(caminho)}?ref=${BRANCH}`;
+    `${codificarCaminho(caminho)}?ref=${encodeURIComponent(ref)}`;
 
   try {
     return await requisicaoGitHub(token, endpoint);
@@ -573,4 +573,297 @@ export async function atualizarAcordesDaMusicaNoGitHub({
     musicaId: musica.id,
     acordes: idsSelecionados
   };
+}
+
+function normalizarNomeArquivo(nome) {
+  return nome
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/#/g, " sustenido ")
+    .replace(/♭/g, " bemol ")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+// Cadastra um acorde com imagem e JSON em um único commit.
+export async function cadastrarAcordeNoGitHub({
+  token,
+  nome,
+  arquivo,
+  categorias = []
+}) {
+  if (!token) {
+    throw new Error("Token do GitHub não encontrado.");
+  }
+
+  if (!nome?.trim()) {
+    throw new Error("Informe o nome do acorde.");
+  }
+
+  if (!arquivo) {
+    throw new Error("Selecione a imagem do acorde.");
+  }
+
+  const extensoesPermitidas = [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp"
+  ];
+
+  const nomeOriginal = arquivo.name.trim();
+
+  const extensao = nomeOriginal
+    .slice(nomeOriginal.lastIndexOf("."))
+    .toLowerCase();
+
+  if (!extensoesPermitidas.includes(extensao)) {
+    throw new Error(
+      "Formato inválido. Utilize PNG, JPG, JPEG ou WEBP."
+    );
+  }
+
+  if (arquivo.size > 20 * 1024 * 1024) {
+    throw new Error("A imagem deve ter no máximo 20 MB.");
+  }
+
+  const categoriasPermitidas = [
+    "maior",
+    "menor",
+    "sustenido",
+    "bemol",
+    "diminuto",
+    "aumentado"
+  ];
+
+  const categoriasSelecionadas = [
+    ...new Set(categorias)
+  ];
+
+  const categoriasInvalidas = categoriasSelecionadas.filter(
+    (categoria) => !categoriasPermitidas.includes(categoria)
+  );
+
+  if (categoriasInvalidas.length > 0) {
+    throw new Error("Uma ou mais categorias são inválidas.");
+  }
+
+  const nomeAcorde = nome.trim().replace(/\s+/g, " ");
+  const nomeNormalizado = nomeAcorde.toLocaleLowerCase("pt-BR");
+
+  const nomeSeguro = normalizarNomeArquivo(nomeAcorde);
+
+  if (!nomeSeguro) {
+    throw new Error("Não foi possível gerar o nome do arquivo.");
+  }
+
+  const nomeArquivo = `${nomeSeguro}${extensao}`;
+
+  const caminhoImagem = `public/acordes/${nomeArquivo}`;
+  const caminhoRelativo = `acordes/${nomeArquivo}`;
+  const caminhoJSON = "public/dados/biblioteca.json";
+
+  // Converte a imagem para Base64.
+  const conteudoImagem = await arquivoParaBase64(arquivo);
+
+  // Tenta novamente caso outra operação atualize a branch
+  // enquanto este cadastro estiver sendo realizado.
+  const maxTentativas = 3;
+
+  for (let tentativa = 1; tentativa <= maxTentativas; tentativa++) {
+    // Obtém a referência atual da branch.
+    const referencia = await requisicaoGitHub(
+      token,
+      `/repos/${OWNER}/${REPOSITORY}/git/ref/heads/${BRANCH}`
+    );
+
+    const commitPaiSha = referencia.object.sha;
+
+    // Lê o catálogo exatamente na versão obtida.
+    const arquivoJSON = await obterArquivoGitHub(
+      token,
+      caminhoJSON,
+      commitPaiSha
+    );
+
+    if (!arquivoJSON?.content) {
+      throw new Error("Não foi possível localizar biblioteca.json.");
+    }
+
+    const biblioteca = JSON.parse(
+      decodificarBase64(arquivoJSON.content)
+    );
+
+    if (!Array.isArray(biblioteca.acordes)) {
+      throw new Error("A lista de acordes do catálogo é inválida.");
+    }
+
+    // Evita cadastrar acordes com o mesmo nome.
+    const jaExiste = biblioteca.acordes.some(
+      (acorde) =>
+        String(acorde.nome || "")
+          .trim()
+          .toLocaleLowerCase("pt-BR") === nomeNormalizado
+    );
+
+    if (jaExiste) {
+      throw new Error("Já existe um acorde cadastrado com esse nome.");
+    }
+
+    // Evita sobrescrever uma imagem existente.
+    const imagemExistente = await obterArquivoGitHub(
+      token,
+      caminhoImagem,
+      commitPaiSha
+    );
+
+    if (imagemExistente) {
+      throw new Error(
+        "Já existe uma imagem com esse nome na pasta de acordes."
+      );
+    }
+
+    // Calcula o próximo ID.
+    const maiorId = biblioteca.acordes.reduce(
+      (maior, acorde) => {
+        const id = Number(acorde.id);
+
+        return Number.isFinite(id)
+          ? Math.max(maior, id)
+          : maior;
+      },
+      0
+    );
+
+    const novoAcorde = {
+      id: maiorId + 1,
+      nome: nomeAcorde,
+      imagem: caminhoRelativo,
+      categorias: categoriasSelecionadas
+    };
+
+    biblioteca.acordes.push(novoAcorde);
+
+    const conteudoJSON = textoParaBase64(
+      JSON.stringify(biblioteca, null, 2) + "\n"
+    );
+
+    // Obtém a árvore do commit atual.
+    const commitPai = await requisicaoGitHub(
+      token,
+      `/repos/${OWNER}/${REPOSITORY}/git/commits/${commitPaiSha}`
+    );
+
+    // Cria os blobs da imagem e do JSON.
+    const [blobImagem, blobJSON] = await Promise.all([
+      requisicaoGitHub(
+        token,
+        `/repos/${OWNER}/${REPOSITORY}/git/blobs`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            content: conteudoImagem,
+            encoding: "base64"
+          })
+        }
+      ),
+
+      requisicaoGitHub(
+        token,
+        `/repos/${OWNER}/${REPOSITORY}/git/blobs`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            content: conteudoJSON,
+            encoding: "base64"
+          })
+        }
+      )
+    ]);
+
+    // Monta uma nova árvore com os DOIS arquivos.
+    const novaArvore = await requisicaoGitHub(
+      token,
+      `/repos/${OWNER}/${REPOSITORY}/git/trees`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          base_tree: commitPai.tree.sha,
+          tree: [
+            {
+              path: caminhoImagem,
+              mode: "100644",
+              type: "blob",
+              sha: blobImagem.sha
+            },
+            {
+              path: caminhoJSON,
+              mode: "100644",
+              type: "blob",
+              sha: blobJSON.sha
+            }
+          ]
+        })
+      }
+    );
+
+    // Cria um único commit.
+    const novoCommit = await requisicaoGitHub(
+      token,
+      `/repos/${OWNER}/${REPOSITORY}/git/commits`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          message: `Cadastra acorde: ${nomeAcorde}`,
+          tree: novaArvore.sha,
+          parents: [commitPaiSha]
+        })
+      }
+    );
+
+    try {
+      // Atualiza a branch somente se ainda estiver na versão esperada.
+      await requisicaoGitHub(
+        token,
+        `/repos/${OWNER}/${REPOSITORY}/git/refs/heads/${BRANCH}`,
+        {
+          method: "PATCH",
+          body: JSON.stringify({
+            sha: novoCommit.sha,
+            force: false
+          })
+        }
+      );
+
+      return {
+        sucesso: true,
+        acorde: novoAcorde,
+        imagem: caminhoRelativo,
+        commit: novoCommit.sha
+      };
+
+    } catch (erro) {
+      // Se outra operação atualizou a branch,
+      // tenta novamente usando a versão mais recente.
+      if (
+        erro.status === 422 &&
+        tentativa < maxTentativas
+      ) {
+        continue;
+      }
+
+      if (erro.status === 422) {
+        throw new Error(
+          "O repositório recebeu outras alterações durante o cadastro. " +
+            "Tente cadastrar o acorde novamente.",
+          { cause: erro }
+        );
+      }
+
+      throw erro;
+    }
+  }
+
+  throw new Error("Não foi possível concluir o cadastro do acorde.");
 }
