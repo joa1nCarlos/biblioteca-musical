@@ -175,6 +175,14 @@
       "categorias": [
         "maior"
       ]
+    },
+    {
+      "id": 16,
+      "nome": "Dó 5 (C5)",
+      "imagem": "acordes/do-5-c5.webp",
+      "categorias": [
+        "maior"
+      ]
     }
   ]
 }
