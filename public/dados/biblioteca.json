@@ -69,7 +69,11 @@
       "nome": "Sweet Child O' Mine - Guns N' Roses",
       "partitura": "partituras/Guns N' Roses - Sweet Child O' Mine.pdf",
       "audio": null,
-      "acordes": []
+      "acordes": [
+        2,
+        1,
+        5
+      ]
     }
   ],
   "acordes": [
