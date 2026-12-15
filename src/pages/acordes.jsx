@@ -206,12 +206,12 @@ export default function Acordes() {
   return (
     <main className="acordes-page">
       <header className="acordes-header">
-        <a href="/" className="acordes-brand">
+        <a href="/biblioteca-musical" className="acordes-brand">
           <Music2 size={25} />
           Biblioteca Musical
         </a>
 
-        <a href="/" className="back-link">
+        <a href="/biblioteca-musical" className="back-link">
           <ArrowLeft size={17} />
           Voltar ao início
         </a>
