@@ -167,6 +167,30 @@
       "categorias": [
         "menor"
       ]
+    },
+    {
+      "id": 15,
+      "nome": "Dó 9 (C9)",
+      "imagem": "acordes/do-9-c9.webp",
+      "categorias": [
+        "maior"
+      ]
+    },
+    {
+      "id": 16,
+      "nome": "Dó 5 (C5)",
+      "imagem": "acordes/do-5-c5.webp",
+      "categorias": [
+        "maior"
+      ]
+    },
+    {
+      "id": 17,
+      "nome": "Si 7 (B7)",
+      "imagem": "acordes/si-7-b7.webp",
+      "categorias": [
+        "maior"
+      ]
     }
   ]
 }
