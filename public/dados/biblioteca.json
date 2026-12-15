@@ -214,6 +214,14 @@
         "maior",
         "aumentado"
       ]
+    },
+    {
+      "id": 20,
+      "nome": "Mi menor 7 (Em7)",
+      "imagem": "acordes/mi-menor-7-em7.webp",
+      "categorias": [
+        "menor"
+      ]
     }
   ]
 }
