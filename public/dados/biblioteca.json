@@ -25,6 +25,34 @@
       "partitura": "partituras/Casa Pre-Fabricada.pdf",
       "audio": null,
       "acordes": []
+    },
+    {
+      "id": 8,
+      "nome": "Porque não eu - Leoni",
+      "partitura": "partituras/Porquê Não Eu.pdf",
+      "audio": null,
+      "acordes": []
+    },
+    {
+      "id": 9,
+      "nome": "Infiel - Marilha Mendonça",
+      "partitura": "partituras/infiel - Marilha Mendonça.pdf",
+      "audio": null,
+      "acordes": []
+    },
+    {
+      "id": 10,
+      "nome": "Te Esperando - Luan Santana",
+      "partitura": "partituras/Te esperando - Luan Santana.pdf",
+      "audio": null,
+      "acordes": []
+    },
+    {
+      "id": 11,
+      "nome": "Como Faz Com Ela - Marilha Mendonça",
+      "partitura": "partituras/Marília Mendonça - Como Faz Com Ela.pdf",
+      "audio": null,
+      "acordes": []
     }
   ],
   "acordes": [
